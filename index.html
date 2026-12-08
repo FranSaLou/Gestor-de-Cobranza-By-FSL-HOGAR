@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Cobranzas & Cuotas · FSL Hogar — by Fran SaLou</title>
+<link rel="manifest" id="pwa-manifest-link" href="">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FSL Cobranzas">
 <style>
   :root {
     --bg: #0f172a;
@@ -453,6 +459,19 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
+  .install-banner {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
   .hidden { display: none !important; }
 
   @media print {
@@ -469,7 +488,7 @@
     <div class="brand-block">
       <h1>
         <span id="ui-app-title">Cobranzas & Cuotas · FSL Hogar</span>
-        <span class="badge-ver" id="ui-ver-badge">v1.2 · Offline</span>
+        <span class="badge-ver" id="ui-ver-badge">v1.3 · PWA Offline</span>
       </h1>
       <div class="brand-sub" id="ui-brand-sub">Control de clientes, cuotas, vencimientos y mora · by Fran SaLou</div>
     </div>
@@ -493,6 +512,17 @@
       <button onclick="window.print()" title="Imprimir / PDF">🖨 PDF</button>
     </div>
   </header>
+
+    <div class="install-banner hidden" id="pwa-install-banner">
+    <div>
+      <strong id="ui-install-title">📲 Instalar Cobranzas & Cuotas · FSL Hogar</strong>
+      <div style="font-size:0.78rem;color:var(--text-muted);" id="ui-install-sub">Funciona 100% sin conexión y se guarda en la pantalla de inicio de tu celular.</div>
+    </div>
+    <div class="controls-bar">
+      <button type="button" class="btn-primary btn-sm" id="btn-install-pwa" onclick="triggerPwaInstall()">Instalar app</button>
+      <button type="button" class="btn-sm" onclick="dismissInstallBanner()">Luego</button>
+    </div>
+  </div>
 
   <nav class="tabs-nav" role="tablist">
     <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Cobranzas y Cuotas</button>
@@ -519,11 +549,10 @@
       <div class="filters-row">
         <input type="text" id="flt-search" placeholder="Buscar cliente, producto o modelo..." oninput="renderAll()">
         <select id="flt-estado" onchange="renderAll()">
-          <option value="ALL">Todos los estados</option>
+          <option value="ALL">Activas (todas)</option>
           <option value="VENCIDA">Vencidas / Con mora</option>
           <option value="NO_PAGA">Marcado "NO PAGA"</option>
           <option value="AL_DIA">Al día / Vigente</option>
-          <option value="SALDADA">Saldada (0 cuotas pendientes)</option>
         </select>
         <select id="flt-vendedor" onchange="renderAll()">
           <option value="ALL">Todos los vendedores</option>
@@ -930,6 +959,7 @@ function saveClientPhone(clientKey, phoneVal) {
 function normalizeWaPhone(raw) {
   let digits = String(raw || '').replace(/\D+/g, '');
   if (!digits) return '';
+  // Argentina helper: if 10 digits without country code (e.g. 1155667788), prepend 549
   if (digits.length === 10) digits = '549' + digits;
   else if (digits.startsWith('54') && !digits.startsWith('549') && digits.length === 12) {
     digits = '549' + digits.slice(2);
@@ -1049,22 +1079,25 @@ function renderAll() {
 
   const enriched = records.map(rec => ({ rec, m: computeMetrics(rec, refDateObj) }));
 
-  const totalCartera = enriched.reduce((acc, x) => acc + x.m.precioFinal, 0);
+  const activeEnriched = enriched.filter(({ m }) => m.saldoRestante > 0.01);
+  const finalizedCount = enriched.length - activeEnriched.length;
+
+  const totalCarteraActiva = activeEnriched.reduce((acc, x) => acc + x.m.precioFinal, 0);
   const totalCobrado = enriched.reduce((acc, x) => acc + x.m.montoPagado, 0);
-  const totalSaldo = enriched.reduce((acc, x) => acc + x.m.saldoRestante, 0);
-  const totalMora = enriched.reduce((acc, x) => acc + x.m.mora, 0);
-  const vencidasCount = enriched.filter(x => x.m.saldoRestante > 0.01 && (x.m.rawDaysLate > 0 || x.rec.noPaga === 'NO PAGA')).length;
+  const totalSaldo = activeEnriched.reduce((acc, x) => acc + x.m.saldoRestante, 0);
+  const totalMora = activeEnriched.reduce((acc, x) => acc + x.m.mora, 0);
+  const vencidasCount = activeEnriched.filter(x => x.m.rawDaysLate > 0 || x.rec.noPaga === 'NO PAGA').length;
 
   document.getElementById('kpi-container').innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">Saldo por Cobrar (Deuda)</div>
       <div class="kpi-value" style="color:var(--warning);">${fmtMoney(totalSaldo)}</div>
-      <div class="kpi-sub">Sobre ${fmtMoney(totalCartera)} de cartera total</div>
+      <div class="kpi-sub">Sobre ${fmtMoney(totalCarteraActiva)} de cartera activa</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Total Cobrado</div>
+      <div class="kpi-label">Total Cobrado Histórico</div>
       <div class="kpi-value" style="color:var(--success);">${fmtMoney(totalCobrado)}</div>
-      <div class="kpi-sub">${totalCartera > 0 ? ((totalCobrado / totalCartera) * 100).toFixed(1) : '0.0'}% recuperado</div>
+      <div class="kpi-sub">${finalizedCount} ${finalizedCount === 1 ? 'operación finalizada' : 'operaciones finalizadas'} en fichas</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Mora Calculada</div>
@@ -1072,9 +1105,9 @@ function renderAll() {
       <div class="kpi-sub">${fmtMoney(config.moraRate)}/día tras gracia (${config.graceDays}d)</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Operaciones Vencidas / Alerta</div>
-      <div class="kpi-value">${vencidasCount} / ${enriched.length}</div>
-      <div class="kpi-sub">Incluye atrasadas y "NO PAGA"</div>
+      <div class="kpi-label">Operaciones Activas / Alerta</div>
+      <div class="kpi-value">${vencidasCount} venc. · ${activeEnriched.length} activas</div>
+      <div class="kpi-sub">Finalizadas pasan al historial de cada ficha</div>
     </div>
   `;
 
@@ -1084,14 +1117,13 @@ function renderAll() {
   const fProv = document.getElementById('flt-proveedor').value;
   const fCat = document.getElementById('flt-categoria').value;
 
-  const filtered = enriched.filter(({ rec, m }) => {
+  const filtered = activeEnriched.filter(({ rec, m }) => {
     if (fVend !== 'ALL' && (rec.vendedor || '') !== fVend) return false;
     if (fProv !== 'ALL' && (rec.proveedor || '') !== fProv) return false;
     if (fCat !== 'ALL' && (rec.categoria || '') !== fCat) return false;
-    if (fEst === 'VENCIDA' && !(m.saldoRestante > 0.01 && m.rawDaysLate > 0)) return false;
+    if (fEst === 'VENCIDA' && !(m.rawDaysLate > 0)) return false;
     if (fEst === 'NO_PAGA' && rec.noPaga !== 'NO PAGA') return false;
-    if (fEst === 'AL_DIA' && !(m.saldoRestante > 0.01 && m.rawDaysLate <= 0 && rec.noPaga !== 'NO PAGA')) return false;
-    if (fEst === 'SALDADA' && m.saldoRestante > 0.01) return false;
+    if (fEst === 'AL_DIA' && !(m.rawDaysLate <= 0 && rec.noPaga !== 'NO PAGA')) return false;
     if (q) {
       const hay = `${rec.cliente} ${rec.producto} ${rec.modelo} ${rec.categoria} ${rec.obs}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -1152,7 +1184,7 @@ function renderAll() {
         </td>
       </tr>
     `;
-  }).join('') || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">No hay registros que coincidan con el filtro.</td></tr>`;
+  }).join('') || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">No hay operaciones activas que coincidan con el filtro. Las operaciones finalizadas se guardan en el historial de la Ficha de Cliente.</td></tr>`;
 
   const clientGroups = buildClientGroups(enriched);
   renderFichaTab(clientGroups);
@@ -1307,7 +1339,7 @@ function renderFichaTab(precomputedGroups) {
   const totalConMora = current.saldo + current.mora;
   const defaultMsg = buildDefaultWaMessage(current);
 
-  const opsHtml = current.items.map(({ rec, m }, idx) => {
+  const renderOpCard = ({ rec, m }, idx, isFinalized) => {
     const fechas = Array.isArray(rec.fechasPago) ? rec.fechasPago : Array(12).fill('');
     const cuotaCards = [];
     const paidHistoryRows = [];
@@ -1334,22 +1366,22 @@ function renderFichaTab(precomputedGroups) {
     }
 
     let opBadge = '<span class="pill pill-ok">AL DÍA</span>';
-    if (m.statusKey === 'SALDADA') opBadge = '<span class="pill pill-info">SALDADA</span>';
+    if (isFinalized || m.statusKey === 'SALDADA') opBadge = '<span class="pill pill-info">FINALIZADA · SALDADA</span>';
     else if (m.statusKey === 'NO_PAGA') opBadge = '<span class="pill pill-bad">NO PAGA</span>';
     else if (m.statusKey === 'VENCIDA') opBadge = `<span class="pill pill-warn">ATRASO ${m.rawDaysLate}d</span>`;
 
     return `
-      <div class="op-card">
+      <div class="op-card" style="${isFinalized ? 'opacity:0.92;border-style:dashed;' : ''}">
         <div class="op-card-head">
           <div>
-            <strong>Operación #${idx + 1}: ${esc(rec.producto)} ${rec.modelo ? '· ' + esc(rec.modelo) : ''}</strong>
+            <strong>${isFinalized ? 'Historial' : 'Operación'} #${idx + 1}: ${esc(rec.producto)} ${rec.modelo ? '· ' + esc(rec.modelo) : ''}</strong>
             <div style="font-size:0.76rem;color:var(--text-muted);">
               Rubro: ${esc(rec.categoria)} · Vendedor: ${esc(rec.vendedor || '-')} · Proveedor: ${esc(rec.proveedor || '-')} · Venta: ${esc(rec.fechaVenta || '-')} · Rango: ${esc(rec.rangoPago || '-')}
             </div>
           </div>
           <div class="controls-bar no-print">
             ${opBadge}
-            <button class="btn-sm btn-success" onclick="advanceOneInstallment(${rec.id})">+1 Pago</button>
+            ${!isFinalized ? `<button class="btn-sm btn-success" onclick="advanceOneInstallment(${rec.id})">+1 Pago</button>` : ''}
             <button class="btn-sm" onclick="openEditModal(${rec.id})">✎ Editar</button>
           </div>
         </div>
@@ -1367,8 +1399,8 @@ function renderFichaTab(precomputedGroups) {
           </div>
           <div class="kpi-card" style="padding:10px 12px;">
             <div class="kpi-label">Saldo Restante</div>
-            <div class="kpi-value" style="font-size:1.05rem;color:var(--warning);">${fmtMoney(m.saldoRestante)}</div>
-            <div class="kpi-sub">Próx. cobro: ${esc(rec.proxCobro || '-')}</div>
+            <div class="kpi-value" style="font-size:1.05rem;color:${isFinalized ? 'var(--success)' : 'var(--warning)'};">${fmtMoney(m.saldoRestante)}</div>
+            <div class="kpi-sub">${isFinalized ? 'Plan completado' : 'Próx. cobro: ' + esc(rec.proxCobro || '-')}</div>
           </div>
           <div class="kpi-card" style="padding:10px 12px;">
             <div class="kpi-label">Mora Operación</div>
@@ -1399,7 +1431,30 @@ function renderFichaTab(precomputedGroups) {
         ${rec.obs ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--warning);">Observación: ${esc(rec.obs)}</div>` : ''}
       </div>
     `;
-  }).join('');
+  };
+
+  const activeOps = current.items.filter(({ m }) => m.saldoRestante > 0.01);
+  const finalizedOps = current.items.filter(({ m }) => m.saldoRestante <= 0.01);
+
+  const activeSectionHtml = `
+    <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin:8px 0 10px;">
+      Operaciones Activas (${activeOps.length})
+    </div>
+    ${activeOps.length ? activeOps.map((item, idx) => renderOpCard(item, idx, false)).join('') : `
+      <div class="op-card" style="color:var(--text-muted);font-size:0.82rem;">
+        Este cliente no tiene operaciones activas pendientes. Las operaciones completadas figuran abajo en su historial.
+      </div>
+    `}
+  `;
+
+  const finalizedSectionHtml = finalizedOps.length ? `
+    <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--success);margin:18px 0 10px;">
+      Historial de Operaciones Finalizadas (${finalizedOps.length})
+    </div>
+    ${finalizedOps.map((item, idx) => renderOpCard(item, idx, true)).join('')}
+  ` : '';
+
+  const opsHtml = activeSectionHtml + finalizedSectionHtml;
 
   document.getElementById('ficha-detail-panel').innerHTML = `
     <div class="panel-header">
@@ -1821,6 +1876,105 @@ document.getElementById('cfg-grace-days').value = config.graceDays;
 document.getElementById('cfg-currency').value = config.currency;
 document.getElementById('sel-lang').addEventListener('change', saveConfig);
 document.getElementById('sel-theme').addEventListener('change', saveConfig);
+
+
+// PWA Offline Service Worker & Dynamic Manifest (100% single-file compatible)
+let deferredInstallPrompt = null;
+
+function setupManifest() {
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><rect x="24" y="24" width="144" height="144" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="6"/><text x="96" y="112" font-family="system-ui,sans-serif" font-size="68" font-weight="800" fill="#38bdf8" text-anchor="middle">FSL</text><text x="96" y="146" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#f8fafc" text-anchor="middle">CUOTAS</text></svg>`;
+    const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+    const manifest = {
+      name: 'Cobranzas & Cuotas · FSL Hogar',
+      short_name: 'FSL Cuotas',
+      description: 'Control offline de clientes, cuotas, vencimientos y mora · by Fran SaLou',
+      start_url: './',
+      display: 'standalone',
+      background_color: '#0f172a',
+      theme_color: '#0f172a',
+      icons: [
+        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const linkEl = document.getElementById('pwa-manifest-link');
+    if (linkEl) linkEl.href = URL.createObjectURL(mBlob);
+  } catch (e) {}
+}
+
+function registerOfflineServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const swCode = `
+const CACHE_NAME = 'fsl-cobranzas-offline-v1';
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      return cache.request ? Promise.resolve() : cache.addAll([self.location.href]).catch(() => {});
+    }).then(() => self.skipWaiting())
+  );
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request).then(resp => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(() => {});
+        }
+        return resp;
+      }).catch(() => cached || new Response('Offline', { status: 503, statusText: 'Offline' }));
+    })
+  );
+});
+`.trim();
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!sessionStorage.getItem('fsl_pwa_dismissed')) {
+    document.getElementById('pwa-install-banner')?.classList.remove('hidden');
+  }
+});
+
+function triggerPwaInstall() {
+  if (!deferredInstallPrompt) {
+    showToast('En Android/Chrome: tocá el menú ⋮ → "Instalar aplicación" o "Agregar a pantalla principal".');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+    document.getElementById('pwa-install-banner')?.classList.add('hidden');
+  });
+}
+
+function dismissInstallBanner() {
+  sessionStorage.setItem('fsl_pwa_dismissed', '1');
+  document.getElementById('pwa-install-banner')?.classList.add('hidden');
+}
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.getElementById('pwa-install-banner')?.classList.add('hidden');
+  showToast('¡App instalada en tu celular!');
+});
+
+setupManifest();
+registerOfflineServiceWorker();
 
 setTodayRef();
 applyI18N();
