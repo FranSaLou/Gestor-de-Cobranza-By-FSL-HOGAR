@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cobranzas & Cuotas · FSL Hogar — by Fran SaLou</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --surface-hover: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.14);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.15);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.15);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  }
+
+  [data-theme="emerald"] {
+    --bg: #071915;
+    --surface: #0e2923;
+    --surface-2: #143830;
+    --surface-hover: #1c4c41;
+    --text: #ecfdf5;
+    --text-muted: #86b3a5;
+    --border: #1e4d42;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.15);
+  }
+
+  [data-theme="amber"] {
+    --bg: #18130c;
+    --surface: #271f14;
+    --surface-2: #34291b;
+    --surface-hover: #463724;
+    --text: #fffbeb;
+    --text-muted: #cbb89d;
+    --border: #4a3a26;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.12);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  .app-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header.topbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .brand-block h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  select, input[type="text"], input[type="number"], input[type="date"], textarea {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  select:focus, input:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: var(--surface-hover); }
+  button.btn-primary {
+    background: var(--accent);
+    color: #07111c;
+    border-color: var(--accent);
+  }
+  [data-theme="light"] button.btn-primary { color: #ffffff; }
+  button.btn-primary:hover { filter: brightness(1.08); }
+  button.btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: rgba(239,68,68,0.35);
+  }
+  button.btn-success {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: rgba(34,197,94,0.35);
+  }
+  button.btn-sm { padding: 4px 8px; font-size: 0.76rem; }
+
+  .tabs-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    white-space: nowrap;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .tab-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .kpi-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .panel-title { font-size: 1rem; font-weight: 700; }
+
+  .filters-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  tr:hover td { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--success-soft); color: var(--success); }
+  .pill-warn { background: var(--warning-soft); color: var(--warning); }
+  .pill-bad { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--accent-soft); color: var(--accent); }
+
+  .cuotas-strip {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .c-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .c-box.paid {
+    background: var(--success);
+    color: #052e16;
+    border-color: var(--success);
+  }
+  .c-box.disabled {
+    opacity: 0.22;
+    cursor: not-allowed;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .ficha-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .ficha-layout { grid-template-columns: 1fr; }
+  }
+
+  .client-selector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .client-item-btn {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .client-item-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .client-item-name { font-weight: 700; font-size: 0.85rem; }
+  .client-item-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  .op-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .op-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .wa-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .wa-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .wa-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .form-field { display: flex; flex-direction: column; gap: 4px; }
+  .form-field label { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .hidden { display: none !important; }
+
+  @media print {
+    header.topbar, .tabs-nav, .filters-row, .no-print, button { display: none !important; }
+    body { background: #fff; color: #000; }
+    .panel, .kpi-card, .op-card, .wa-box { box-shadow: none; border: 1px solid #ccc; }
+    .ficha-layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>
+        <span id="ui-app-title">Cobranzas & Cuotas · FSL Hogar</span>
+        <span class="badge-ver" id="ui-ver-badge">v1.2 · Offline</span>
+      </h1>
+      <div class="brand-sub" id="ui-brand-sub">Control de clientes, cuotas, vencimientos y mora · by Fran SaLou</div>
+    </div>
+    <div class="controls-bar">
+      <select id="sel-lang" aria-label="Idioma">
+        <option value="es">🇪🇸 Español</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="pt">🇧🇷 Português</option>
+      </select>
+      <select id="sel-theme" aria-label="Tema">
+        <option value="slate">Slate Dark</option>
+        <option value="emerald">Emerald</option>
+        <option value="amber">Amber</option>
+        <option value="light">Light</option>
+      </select>
+      <button class="btn-primary" id="btn-open-new" onclick="openNewModal()">+ Nueva venta</button>
+      <button onclick="exportCSV()" title="Exportar CSV">⬇ CSV</button>
+      <button onclick="exportJSON()" title="Respaldo JSON">💾 JSON</button>
+      <button onclick="document.getElementById('import-json-input').click()" title="Importar JSON">📂 Importar</button>
+      <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+      <button onclick="window.print()" title="Imprimir / PDF">🖨 PDF</button>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Cobranzas y Cuotas</button>
+    <button class="tab-btn" data-tab="ficha" onclick="switchTab('ficha')">🪪 Ficha de Cliente</button>
+    <button class="tab-btn" data-tab="clients" onclick="switchTab('clients')">👥 Resumen por Cliente</button>
+    <button class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">📈 Vendedores, Proveedores y Rubros</button>
+    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Reglas de Mora y Respaldo</button>
+  </nav>
+
+  <!-- TAB 1: COBRANZAS Y CUOTAS -->
+  <section id="tab-dashboard">
+    <div class="kpi-grid" id="kpi-container"></div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="ui-list-title">Cartera de Clientes y Cuotas (hasta 12 cuotas)</div>
+        <div class="controls-bar">
+          <span style="font-size:0.78rem;color:var(--text-muted);" id="ui-ref-date-label">Fecha de referencia:</span>
+          <input type="date" id="inp-ref-date" onchange="renderAll()">
+          <button class="btn-sm" onclick="setTodayRef()">Hoy</button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <input type="text" id="flt-search" placeholder="Buscar cliente, producto o modelo..." oninput="renderAll()">
+        <select id="flt-estado" onchange="renderAll()">
+          <option value="ALL">Todos los estados</option>
+          <option value="VENCIDA">Vencidas / Con mora</option>
+          <option value="NO_PAGA">Marcado "NO PAGA"</option>
+          <option value="AL_DIA">Al día / Vigente</option>
+          <option value="SALDADA">Saldada (0 cuotas pendientes)</option>
+        </select>
+        <select id="flt-vendedor" onchange="renderAll()">
+          <option value="ALL">Todos los vendedores</option>
+        </select>
+        <select id="flt-proveedor" onchange="renderAll()">
+          <option value="ALL">Todos los proveedores</option>
+        </select>
+        <select id="flt-categoria" onchange="renderAll()">
+          <option value="ALL">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Producto / Rubro</th>
+              <th>Vend. / Prov.</th>
+              <th class="num">Total Final</th>
+              <th class="num">Valor Cuota</th>
+              <th>Cuotas (C-1..C-12)</th>
+              <th class="num">Saldo Restante</th>
+              <th>Próx. Cobro</th>
+              <th class="num">Mora</th>
+              <th>Estado / Obs.</th>
+              <th class="no-print">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FICHA INDIVIDUAL DEL CLIENTE -->
+  <section id="tab-ficha" class="hidden">
+    <div class="ficha-layout">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Clientes</div>
+        </div>
+        <div class="form-field" style="margin-bottom:10px;">
+          <input type="text" id="ficha-search" placeholder="Filtrar cliente..." oninput="renderFichaTab()">
+        </div>
+        <div class="client-selector-list" id="ficha-client-list"></div>
+      </div>
+
+      <div class="panel" id="ficha-detail-panel">
+        <div style="color:var(--text-muted);padding:24px;text-align:center;">Seleccioná un cliente para ver su ficha detallada.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESUMEN POR CLIENTE -->
+  <section id="tab-clients" class="hidden">
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Consolidado por Cliente (Multi-operación y Deuda Total)</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);">Agrupa automáticamente clientes con más de una compra (ej. Marisa Roth, Tobías Bereta). Hacé clic en un cliente para abrir su ficha.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono / WA</th>
+              <th class="num">Operaciones</th>
+              <th class="num">Total Comprado</th>
+              <th class="num">Total Pagado</th>
+              <th class="num">Saldo Pendiente</th>
+              <th class="num">Mora Acumulada</th>
+              <th>Estado General</th>
+              <th>Vencimiento Más Próximo</th>
+              <th class="no-print">Ficha</th>
+            </tr>
+          </thead>
+          <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ANALITICA -->
+  <section id="tab-analytics" class="hidden">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:10px;">Rendimiento por Vendedor</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vendedor</th>
+                <th class="num">Operaciones</th>
+                <th class="num">Monto Vendido</th>
+                <th class="num">Cobrado</th>
+                <th class="num">Por Cobrar</th>
+              </tr>
+            </thead>
+            <tbody id="seller-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:10px;">Exposición por Proveedor</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Proveedor</th>
+                <th class="num">Operaciones</th>
+                <th class="num">Monto Vendido</th>
+                <th class="num">Cobrado</th>
+                <th class="num">Saldo Pendiente</th>
+              </tr>
+            </thead>
+            <tbody id="provider-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title" style="margin-bottom:10px;">Distribución por Categoría / Rubro</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th class="num">Operaciones</th>
+              <th class="num">Monto Vendido</th>
+              <th class="num">Cobrado</th>
+              <th class="num">Saldo Pendiente</th>
+              <th class="num">Mora</th>
+            </tr>
+          </thead>
+          <tbody id="category-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CONFIGURACION -->
+  <section id="tab-settings" class="hidden">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:12px;">Parámetros de Mora y Cobranza</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Mora diaria por día de atraso ($ ARS)</label>
+            <input type="number" id="cfg-mora-rate" min="0" step="50" onchange="saveConfig()">
+          </div>
+          <div class="form-field">
+            <label>Días de gracia antes de aplicar mora</label>
+            <input type="number" id="cfg-grace-days" min="0" max="60" step="1" onchange="saveConfig()">
+          </div>
+          <div class="form-field">
+            <label>Moneda / Prefijo</label>
+            <input type="text" id="cfg-currency" onchange="saveConfig()">
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px;">
+          En tu planilla original el recargo diario es de <strong>$1.500 por día</strong> vencido respecto de la próxima fecha de cobro cuando existe saldo pendiente.
+        </p>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:12px;">Datos Precargados y Respaldo</div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+          Todos los cambios se guardan automáticamente en el navegador (<code>localStorage</code>). Podés restaurar los 12 registros cargados de tu planilla Excel o importar/exportar JSON y CSV.
+        </p>
+        <div class="controls-bar">
+          <button class="btn-danger" onclick="resetToExcelSeed()">↺ Restaurar datos de planilla Excel</button>
+          <button onclick="exportJSON()">💾 Descargar JSON</button>
+          <button onclick="exportCSV()">⬇ Descargar CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL ALTA / EDICION -->
+<div class="modal-backdrop" id="record-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <div class="panel-header">
+      <div class="panel-title" id="modal-title">Nueva Venta / Plan de Cuotas</div>
+      <button class="btn-sm" onclick="closeModal()">✕ Cerrar</button>
+    </div>
+    <form id="record-form" onsubmit="saveRecord(event)">
+      <input type="hidden" id="rec-id">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Cliente *</label>
+          <input type="text" id="rec-cliente" required placeholder="Ej. EMILIO" oninput="syncPhoneFromClientName()">
+        </div>
+        <div class="form-field">
+          <label>Teléfono / WhatsApp</label>
+          <input type="text" id="rec-telefono" placeholder="Ej. 1155667788 o +54911...">
+        </div>
+        <div class="form-field">
+          <label>Categoría *</label>
+          <input type="text" id="rec-categoria" required list="dl-categorias" placeholder="Ej. COCINA, ELECTRO">
+        </div>
+        <div class="form-field">
+          <label>Producto *</label>
+          <input type="text" id="rec-producto" required list="dl-productos" placeholder="Ej. COCINA, BICICLETA">
+        </div>
+        <div class="form-field">
+          <label>Modelo</label>
+          <input type="text" id="rec-modelo" placeholder="Ej. PEABODY, R 29">
+        </div>
+        <div class="form-field">
+          <label>Precio de Venta ($) *</label>
+          <input type="number" id="rec-precio" required min="0" step="0.01" oninput="previewModalCuota()">
+        </div>
+        <div class="form-field">
+          <label>Descuento ($)</label>
+          <input type="number" id="rec-descuento" min="0" step="0.01" value="0" oninput="previewModalCuota()">
+        </div>
+        <div class="form-field">
+          <label>Cantidad de Cuotas (1 a 12) *</label>
+          <input type="number" id="rec-cuotas" required min="1" max="12" value="6" oninput="previewModalCuota()">
+        </div>
+        <div class="form-field">
+          <label>Valor por Cuota (calculado)</label>
+          <input type="text" id="rec-val-cuota-preview" readonly style="font-weight:700;color:var(--accent);">
+        </div>
+        <div class="form-field">
+          <label>Vendedor</label>
+          <input type="text" id="rec-vendedor" list="dl-vendedores" placeholder="FRANCO / LOURDES">
+        </div>
+        <div class="form-field">
+          <label>Proveedor</label>
+          <input type="text" id="rec-proveedor" list="dl-proveedores" placeholder="NICO / AE MORENO / SOFJ...">
+        </div>
+        <div class="form-field">
+          <label>Fecha de Venta</label>
+          <input type="date" id="rec-fecha-venta">
+        </div>
+        <div class="form-field">
+          <label>Rango / Día de Pago</label>
+          <input type="text" id="rec-rango-pago" placeholder="01 AL 10 / 10 AL 20">
+        </div>
+        <div class="form-field">
+          <label>Próxima Fecha de Cobro *</label>
+          <input type="date" id="rec-prox-cobro" required>
+        </div>
+        <div class="form-field">
+          <label>Estado de Cobro</label>
+          <select id="rec-no-paga">
+            <option value="">Normal / En seguimiento</option>
+            <option value="NO PAGA">NO PAGA</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field" style="margin-top:12px;">
+        <label>Observaciones / Historial de Deuda</label>
+        <input type="text" id="rec-obs" placeholder="Ej. DEBE 2 CUOTAS HACE 10 MESES / MENSUAL">
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar registro</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<datalist id="dl-categorias"></datalist>
+<datalist id="dl-productos"></datalist>
+<datalist id="dl-vendedores"></datalist>
+<datalist id="dl-proveedores"></datalist>
+
+<div class="toast" id="toast-box"></div>
+
+<script>
+const STORAGE_KEY = 'fsl_cobranzas_cuotas_v1';
+const CONFIG_KEY = 'fsl_cobranzas_config_v1';
+const CONTACTS_KEY = 'fsl_cobranzas_contacts_v1';
+
+const DEFAULT_CONFIG = {
+  moraRate: 1500,
+  graceDays: 0,
+  currency: '$',
+  lang: 'es',
+  theme: 'slate'
+};
+
+const SEED_RECORDS = [
+  { id: 1, cliente: 'EMILIO', telefono: '', categoria: 'COCINA', producto: 'COCINA', modelo: 'PEABODY', precio: 840000, descuento: 0, cuotas: 6, pagadas: [true,true,true,true,true,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'NICO', fechaVenta: '2026-01-15', rangoPago: '01 AL 10', proxCobro: '2026-11-10', noPaga: '', obs: '' },
+  { id: 2, cliente: 'GRACIELA PINTOS', telefono: '', categoria: 'CELULAR', producto: 'SAMSUNG', modelo: 'A16', precio: 517275, descuento: 0, cuotas: 9, pagadas: [true,true,true,true,true,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'AE MORENO', fechaVenta: '2026-07-01', rangoPago: '10 AL 20', proxCobro: '2026-12-15', noPaga: '', obs: '' },
+  { id: 3, cliente: 'IAN SEGOVIA', telefono: '', categoria: 'RODADOS', producto: 'BICICLETA', modelo: 'R 29', precio: 316000, descuento: 0, cuotas: 4, pagadas: [true,true,true,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'NICO', fechaVenta: '2026-09-15', rangoPago: '01 AL 10', proxCobro: '2026-12-10', noPaga: 'NO PAGA', obs: 'DEBE 2 CUOTAS HACE 10 MESES' },
+  { id: 4, cliente: 'JULIAN IBARRA', telefono: '', categoria: 'HERRAMIENTAS', producto: 'DESMALEZADORA', modelo: '52 CC GAMMA', precio: 175000, descuento: 0, cuotas: 3, pagadas: [true,true,true,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'NR M', fechaVenta: '2026-08-29', rangoPago: '', proxCobro: '2026-11-15', noPaga: '', obs: '' },
+  { id: 5, cliente: 'LISANDRO BERETA', telefono: '', categoria: 'HERRAMIENTAS', producto: 'DESMALEZADORA', modelo: '52 CC GAMMA', precio: 214000, descuento: 0, cuotas: 6, pagadas: [true,true,true,true,true,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'SOFJ', fechaVenta: '2026-07-31', rangoPago: '01 AL 10', proxCobro: '2026-12-10', noPaga: '', obs: '' },
+  { id: 6, cliente: 'LOURDES MERLO', telefono: '', categoria: 'MUEBLES', producto: 'SOMIER', modelo: 'MAXI CONSULAR', precio: 775564.20, descuento: 0, cuotas: 6, pagadas: [true,true,true,true,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'NICO', fechaVenta: '2026-08-12', rangoPago: '01 AL 10', proxCobro: '2026-12-10', noPaga: 'NO PAGA', obs: 'DEBE 1 CUOTA HACE 3 MESES' },
+  { id: 7, cliente: 'MARCELA MARTINA', telefono: '', categoria: 'ELECTRO', producto: 'LAVARROPAS', modelo: 'ENOVA', precio: 832480, descuento: 0, cuotas: 6, pagadas: [true,true,true,true,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'AE MORENO', fechaVenta: '2026-07-14', rangoPago: '01 AL 10', proxCobro: '2026-11-10', noPaga: '', obs: '' },
+  { id: 8, cliente: 'MARISA ROTH', telefono: '', categoria: 'ESCOLAR', producto: 'CARTUCHERA', modelo: 'FIBRONES', precio: 24000, descuento: 0, cuotas: 2, pagadas: [true,false,false,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'RDO MORENO', fechaVenta: '2026-07-24', rangoPago: '01 AL 10', proxCobro: '2026-09-21', noPaga: '', obs: '' },
+  { id: 9, cliente: 'MARISA ROTH', telefono: '', categoria: 'ELECTRONICA', producto: 'TABLET', modelo: 'INFANTIL 7"', precio: 92000, descuento: 7210, cuotas: 3, pagadas: [true,true,false,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'RDO MORENO', fechaVenta: '2026-07-24', rangoPago: '01 AL 10', proxCobro: '2026-09-21', noPaga: '', obs: '' },
+  { id: 10, cliente: 'ROCIO MARTINA', telefono: '', categoria: 'ELECTRONICA', producto: 'TABLET', modelo: 'INFANTIL 7"', precio: 146367.48, descuento: 0, cuotas: 6, pagadas: [true,false,false,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'LOURDES', proveedor: 'RDO MORENO', fechaVenta: '2026-08-04', rangoPago: '01 AL 10', proxCobro: '2026-10-10', noPaga: '', obs: 'MENSUAL' },
+  { id: 11, cliente: 'TOBIAS BERETA', telefono: '', categoria: 'RODADOS', producto: 'BICICLETA', modelo: 'R 29', precio: 404000, descuento: 0, cuotas: 6, pagadas: [true,true,true,false,false,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'NICO', fechaVenta: '2026-10-04', rangoPago: '01 AL 10', proxCobro: '2026-12-10', noPaga: '', obs: 'MENSUAL' },
+  { id: 12, cliente: 'TOBIAS BERETA', telefono: '', categoria: 'HERRAMIENTAS', producto: 'DESMALEZADORA', modelo: '52 CC GAMMA', precio: 214400, descuento: 0, cuotas: 6, pagadas: [true,true,true,true,true,false,false,false,false,false,false,false], fechasPago: ['','','','','','','','','','','',''], vendedor: 'FRANCO', proveedor: 'SOFJ', fechaVenta: '2026-07-29', rangoPago: '01 AL 10', proxCobro: '2026-12-10', noPaga: '', obs: '' }
+];
+
+const I18N = {
+  es: {
+    appTitle: 'Cobranzas & Cuotas · FSL Hogar',
+    brandSub: 'Control de clientes, cuotas, vencimientos y mora · by Fran SaLou',
+    listTitle: 'Cartera de Clientes y Cuotas (hasta 12 cuotas)',
+    refDate: 'Fecha de referencia:'
+  },
+  en: {
+    appTitle: 'Collections & Installments · FSL Hogar',
+    brandSub: 'Client ledger, installments, due dates & late fees · by Fran SaLou',
+    listTitle: 'Client & Installment Ledger (up to 12 installments)',
+    refDate: 'Reference date:'
+  },
+  pt: {
+    appTitle: 'Cobranças & Parcelas · FSL Hogar',
+    brandSub: 'Controle de clientes, parcelas, vencimentos e mora · by Fran SaLou',
+    listTitle: 'Carteira de Clientes e Parcelas (até 12 parcelas)',
+    refDate: 'Data de referência:'
+  }
+};
+
+let config = loadConfig();
+let records = loadRecords();
+let contacts = loadContacts();
+let selectedClientKey = null;
+
+function loadConfig() {
+  try {
+    const raw = localStorage.getItem(CONFIG_KEY);
+    return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+  } catch (e) {
+    return { ...DEFAULT_CONFIG };
+  }
+}
+
+function saveConfig() {
+  config.moraRate = Number(document.getElementById('cfg-mora-rate').value) || 0;
+  config.graceDays = Number(document.getElementById('cfg-grace-days').value) || 0;
+  config.currency = (document.getElementById('cfg-currency').value || '$').trim();
+  config.lang = document.getElementById('sel-lang').value;
+  config.theme = document.getElementById('sel-theme').value;
+  document.documentElement.setAttribute('data-theme', config.theme);
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+  applyI18N();
+  renderAll();
+}
+
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(SEED_RECORDS));
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.length) return JSON.parse(JSON.stringify(SEED_RECORDS));
+    return parsed.map(r => ({
+      ...r,
+      pagadas: Array.isArray(r.pagadas) ? r.pagadas.slice(0, 12).concat(Array(Math.max(0, 12 - r.pagadas.length)).fill(false)) : Array(12).fill(false),
+      fechasPago: Array.isArray(r.fechasPago) ? r.fechasPago.slice(0, 12).concat(Array(Math.max(0, 12 - r.fechasPago.length)).fill('')) : Array(12).fill('')
+    }));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(SEED_RECORDS));
+  }
+}
+
+function persistRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+function loadContacts() {
+  try {
+    const raw = localStorage.getItem(CONTACTS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function persistContacts() {
+  localStorage.setItem(CONTACTS_KEY, JSON.stringify(contacts));
+}
+
+function getClientPhone(clientKey, fallbackRec) {
+  const k = (clientKey || '').trim().toUpperCase();
+  if (contacts[k]) return contacts[k];
+  if (fallbackRec && fallbackRec.telefono) return fallbackRec.telefono;
+  return '';
+}
+
+function saveClientPhone(clientKey, phoneVal) {
+  const k = (clientKey || '').trim().toUpperCase();
+  if (!k) return;
+  contacts[k] = (phoneVal || '').trim();
+  persistContacts();
+  records.forEach(r => {
+    if ((r.cliente || '').trim().toUpperCase() === k) {
+      r.telefono = contacts[k];
+    }
+  });
+  persistRecords();
+  showToast('Teléfono / WhatsApp guardado');
+  renderClientSummary(buildClientGroups(records.map(rec => ({ rec, m: computeMetrics(rec, parseLocalDate(document.getElementById('inp-ref-date').value) || new Date()) }))));
+}
+
+function normalizeWaPhone(raw) {
+  let digits = String(raw || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  if (digits.length === 10) digits = '549' + digits;
+  else if (digits.startsWith('54') && !digits.startsWith('549') && digits.length === 12) {
+    digits = '549' + digits.slice(2);
+  }
+  return digits;
+}
+
+function applyI18N() {
+  const dict = I18N[config.lang] || I18N.es;
+  document.getElementById('ui-app-title').textContent = dict.appTitle;
+  document.getElementById('ui-brand-sub').textContent = dict.brandSub;
+  document.getElementById('ui-list-title').textContent = dict.listTitle;
+  document.getElementById('ui-ref-date-label').textContent = dict.refDate;
+}
+
+function fmtMoney(val) {
+  const num = Number(val) || 0;
+  const sign = num < 0 ? '-' : '';
+  const abs = Math.abs(num);
+  return sign + config.currency + ' ' + abs.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function parseLocalDate(str) {
+  if (!str) return null;
+  const parts = str.split('-');
+  if (parts.length !== 3) return null;
+  return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+}
+
+function getRefDateStr() {
+  return document.getElementById('inp-ref-date').value || '2026-12-08';
+}
+
+function computeMetrics(rec, refDateObj) {
+  const precioFinal = Math.max(0, (Number(rec.precio) || 0) - (Number(rec.descuento) || 0));
+  const totalCuotas = Math.min(12, Math.max(1, Number(rec.cuotas) || 1));
+  const valorCuota = precioFinal / totalCuotas;
+  const arr = Array.isArray(rec.pagadas) ? rec.pagadas.slice(0, 12) : [];
+  while (arr.length < 12) arr.push(false);
+
+  let paidCount = 0;
+  for (let i = 0; i < totalCuotas; i++) {
+    if (arr[i]) paidCount++;
+  }
+  const restanCount = Math.max(0, totalCuotas - paidCount);
+  const montoPagado = paidCount * valorCuota;
+  const saldoRestante = Math.max(0, precioFinal - montoPagado);
+
+  const dueDate = parseLocalDate(rec.proxCobro);
+  let rawDaysLate = 0;
+  if (dueDate && refDateObj && saldoRestante > 0.01) {
+    const diffMs = refDateObj.getTime() - dueDate.getTime();
+    rawDaysLate = Math.floor(diffMs / 86400000);
+  }
+  const effectiveLateDays = Math.max(0, rawDaysLate - (Number(config.graceDays) || 0));
+  const mora = effectiveLateDays * (Number(config.moraRate) || 0);
+
+  let statusKey = 'AL_DIA';
+  if (saldoRestante <= 0.01) statusKey = 'SALDADA';
+  else if ((rec.noPaga || '').toUpperCase() === 'NO PAGA') statusKey = 'NO_PAGA';
+  else if (rawDaysLate > 0) statusKey = 'VENCIDA';
+
+  return {
+    precioFinal,
+    totalCuotas,
+    valorCuota,
+    paidCount,
+    restanCount,
+    montoPagado,
+    saldoRestante,
+    rawDaysLate,
+    effectiveLateDays,
+    mora,
+    statusKey
+  };
+}
+
+function setTodayRef() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  document.getElementById('inp-ref-date').value = `${y}-${m}-${d}`;
+  renderAll();
+}
+
+function populateFilterOptions() {
+  const sellers = [...new Set(records.map(r => (r.vendedor || '').trim()).filter(Boolean))].sort();
+  const providers = [...new Set(records.map(r => (r.proveedor || '').trim()).filter(Boolean))].sort();
+  const categories = [...new Set(records.map(r => (r.categoria || '').trim()).filter(Boolean))].sort();
+  const products = [...new Set(records.map(r => (r.producto || '').trim()).filter(Boolean))].sort();
+
+  const fillSel = (id, list, labelAll) => {
+    const el = document.getElementById(id);
+    const cur = el.value;
+    el.innerHTML = `<option value="ALL">${labelAll}</option>` + list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    if (list.includes(cur)) el.value = cur;
+  };
+  fillSel('flt-vendedor', sellers, 'Todos los vendedores');
+  fillSel('flt-proveedor', providers, 'Todos los proveedores');
+  fillSel('flt-categoria', categories, 'Todas las categorías');
+
+  document.getElementById('dl-categorias').innerHTML = categories.map(v => `<option value="${esc(v)}">`).join('');
+  document.getElementById('dl-productos').innerHTML = products.map(v => `<option value="${esc(v)}">`).join('');
+  document.getElementById('dl-vendedores').innerHTML = sellers.map(v => `<option value="${esc(v)}">`).join('');
+  document.getElementById('dl-proveedores').innerHTML = providers.map(v => `<option value="${esc(v)}">`).join('');
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderAll() {
+  populateFilterOptions();
+  const refDateStr = getRefDateStr();
+  const refDateObj = parseLocalDate(refDateStr) || new Date();
+
+  const enriched = records.map(rec => ({ rec, m: computeMetrics(rec, refDateObj) }));
+
+  const totalCartera = enriched.reduce((acc, x) => acc + x.m.precioFinal, 0);
+  const totalCobrado = enriched.reduce((acc, x) => acc + x.m.montoPagado, 0);
+  const totalSaldo = enriched.reduce((acc, x) => acc + x.m.saldoRestante, 0);
+  const totalMora = enriched.reduce((acc, x) => acc + x.m.mora, 0);
+  const vencidasCount = enriched.filter(x => x.m.saldoRestante > 0.01 && (x.m.rawDaysLate > 0 || x.rec.noPaga === 'NO PAGA')).length;
+
+  document.getElementById('kpi-container').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Saldo por Cobrar (Deuda)</div>
+      <div class="kpi-value" style="color:var(--warning);">${fmtMoney(totalSaldo)}</div>
+      <div class="kpi-sub">Sobre ${fmtMoney(totalCartera)} de cartera total</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Cobrado</div>
+      <div class="kpi-value" style="color:var(--success);">${fmtMoney(totalCobrado)}</div>
+      <div class="kpi-sub">${totalCartera > 0 ? ((totalCobrado / totalCartera) * 100).toFixed(1) : '0.0'}% recuperado</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Mora Calculada</div>
+      <div class="kpi-value" style="color:var(--danger);">${fmtMoney(totalMora)}</div>
+      <div class="kpi-sub">${fmtMoney(config.moraRate)}/día tras gracia (${config.graceDays}d)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Operaciones Vencidas / Alerta</div>
+      <div class="kpi-value">${vencidasCount} / ${enriched.length}</div>
+      <div class="kpi-sub">Incluye atrasadas y "NO PAGA"</div>
+    </div>
+  `;
+
+  const q = (document.getElementById('flt-search').value || '').trim().toLowerCase();
+  const fEst = document.getElementById('flt-estado').value;
+  const fVend = document.getElementById('flt-vendedor').value;
+  const fProv = document.getElementById('flt-proveedor').value;
+  const fCat = document.getElementById('flt-categoria').value;
+
+  const filtered = enriched.filter(({ rec, m }) => {
+    if (fVend !== 'ALL' && (rec.vendedor || '') !== fVend) return false;
+    if (fProv !== 'ALL' && (rec.proveedor || '') !== fProv) return false;
+    if (fCat !== 'ALL' && (rec.categoria || '') !== fCat) return false;
+    if (fEst === 'VENCIDA' && !(m.saldoRestante > 0.01 && m.rawDaysLate > 0)) return false;
+    if (fEst === 'NO_PAGA' && rec.noPaga !== 'NO PAGA') return false;
+    if (fEst === 'AL_DIA' && !(m.saldoRestante > 0.01 && m.rawDaysLate <= 0 && rec.noPaga !== 'NO PAGA')) return false;
+    if (fEst === 'SALDADA' && m.saldoRestante > 0.01) return false;
+    if (q) {
+      const hay = `${rec.cliente} ${rec.producto} ${rec.modelo} ${rec.categoria} ${rec.obs}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('records-tbody');
+  tbody.innerHTML = filtered.map(({ rec, m }, idx) => {
+    const boxes = [];
+    for (let i = 0; i < 12; i++) {
+      const active = i < m.totalCuotas;
+      const paid = active && Boolean(rec.pagadas[i]);
+      const cls = !active ? 'c-box disabled' : (paid ? 'c-box paid' : 'c-box');
+      const fPago = (rec.fechasPago && rec.fechasPago[i]) ? ` · Fecha: ${rec.fechasPago[i]}` : '';
+      const title = !active ? `Cuota ${i+1} no aplica` : `C-${i+1} (${fmtMoney(m.valorCuota)}): ${paid ? 'Pagada' + fPago : 'Pendiente'}`;
+      const onclick = active ? `toggleInstallment(${rec.id}, ${i})` : '';
+      boxes.push(`<button type="button" class="${cls}" title="${esc(title)}" onclick="${onclick}">${paid ? '✓' : (i+1)}</button>`);
+    }
+
+    let badge = '<span class="pill pill-ok">AL DÍA</span>';
+    if (m.statusKey === 'SALDADA') badge = '<span class="pill pill-info">SALDADA</span>';
+    else if (m.statusKey === 'NO_PAGA') badge = '<span class="pill pill-bad">NO PAGA</span>';
+    else if (m.statusKey === 'VENCIDA') badge = `<span class="pill pill-warn">ATRASO ${m.rawDaysLate}d</span>`;
+
+    const notes = [badge];
+    if (rec.obs) notes.push(`<div style="font-size:0.73rem;color:var(--text-muted);margin-top:3px;">${esc(rec.obs)}</div>`);
+
+    const cKey = (rec.cliente || '').trim().toUpperCase();
+
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td>
+          <a href="javascript:void(0)" onclick="openClientFicha('${esc(cKey)}')" style="color:var(--accent);font-weight:700;text-decoration:none;">${esc(rec.cliente)}</a>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Venta: ${esc(rec.fechaVenta || '-')} ${rec.rangoPago ? '· ' + esc(rec.rangoPago) : ''}</div>
+        </td>
+        <td>
+          <strong>${esc(rec.producto)}</strong> ${rec.modelo ? '· ' + esc(rec.modelo) : ''}
+          <div style="font-size:0.72rem;color:var(--text-muted);">${esc(rec.categoria)} · ${m.paidCount}/${m.totalCuotas} cuotas</div>
+        </td>
+        <td>
+          <div>${esc(rec.vendedor || '-')}</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">${esc(rec.proveedor || '-')}</div>
+        </td>
+        <td class="num">${fmtMoney(m.precioFinal)}</td>
+        <td class="num">${fmtMoney(m.valorCuota)}</td>
+        <td><div class="cuotas-strip">${boxes.join('')}</div></td>
+        <td class="num" style="font-weight:700;">${fmtMoney(m.saldoRestante)}</td>
+        <td>${esc(rec.proxCobro || '-')}</td>
+        <td class="num" style="color:${m.mora > 0 ? 'var(--danger)' : 'var(--text-muted)'};font-weight:${m.mora > 0 ? '700' : '400'};">${fmtMoney(m.mora)}</td>
+        <td>${notes.join('')}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn-sm btn-success" onclick="advanceOneInstallment(${rec.id})" title="Registrar siguiente cuota">+1 Pago</button>
+          <button class="btn-sm" onclick="openClientFicha('${esc(cKey)}')" title="Ver ficha de cliente">🪪</button>
+          <button class="btn-sm" onclick="openEditModal(${rec.id})" title="Editar">✎</button>
+          <button class="btn-sm btn-danger" onclick="deleteRecord(${rec.id})" title="Eliminar">🗑</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">No hay registros que coincidan con el filtro.</td></tr>`;
+
+  const clientGroups = buildClientGroups(enriched);
+  renderFichaTab(clientGroups);
+  renderClientSummary(clientGroups);
+  renderAnalytics(enriched);
+}
+
+function buildClientGroups(enriched) {
+  const map = new Map();
+  for (const item of enriched) {
+    const { rec, m } = item;
+    const key = (rec.cliente || 'SIN NOMBRE').trim().toUpperCase();
+    if (!map.has(key)) {
+      map.set(key, {
+        key,
+        cliente: rec.cliente,
+        telefono: getClientPhone(key, rec),
+        items: [],
+        ops: 0,
+        comprado: 0,
+        pagado: 0,
+        saldo: 0,
+        mora: 0,
+        hasNoPaga: false,
+        maxLate: 0,
+        nextDates: []
+      });
+    }
+    const g = map.get(key);
+    if (!g.telefono && rec.telefono) g.telefono = rec.telefono;
+    g.items.push(item);
+    g.ops += 1;
+    g.comprado += m.precioFinal;
+    g.pagado += m.montoPagado;
+    g.saldo += m.saldoRestante;
+    g.mora += m.mora;
+    if (rec.noPaga === 'NO PAGA') g.hasNoPaga = true;
+    if (m.saldoRestante > 0.01 && m.rawDaysLate > g.maxLate) g.maxLate = m.rawDaysLate;
+    if (m.saldoRestante > 0.01 && rec.proxCobro) g.nextDates.push(rec.proxCobro);
+  }
+  return [...map.values()].sort((a, b) => b.saldo - a.saldo || a.cliente.localeCompare(b.cliente));
+}
+
+function openClientFicha(clientKey) {
+  selectedClientKey = clientKey;
+  switchTab('ficha');
+  renderFichaTab();
+}
+
+function buildDefaultWaMessage(g) {
+  const totalPagar = g.saldo + g.mora;
+  const opsLines = g.items
+    .filter(({ m }) => m.saldoRestante > 0.01)
+    .map(({ rec, m }) => `• ${rec.producto} ${rec.modelo || ''} (${m.paidCount}/${m.totalCuotas} cuotas) — Saldo: ${fmtMoney(m.saldoRestante)} · Próx. cobro: ${rec.proxCobro || '-'}`);
+  const detalle = opsLines.length ? '\n' + opsLines.join('\n') : '';
+  return `Hola ${g.cliente}, te escribimos desde FSL Hogar por tu plan de cuotas.${detalle}\nSaldo pendiente: ${fmtMoney(g.saldo)}${g.mora > 0 ? ` | Mora: ${fmtMoney(g.mora)} | Total: ${fmtMoney(totalPagar)}` : ''}. ¡Gracias!`;
+}
+
+function updatePaymentDate(recId, cuotaIdx, dateVal) {
+  const rec = records.find(r => r.id === recId);
+  if (!rec) return;
+  if (!Array.isArray(rec.fechasPago)) rec.fechasPago = Array(12).fill('');
+  rec.fechasPago[cuotaIdx] = dateVal || '';
+  persistRecords();
+  showToast(`Fecha de C-${cuotaIdx + 1} actualizada`);
+}
+
+function toggleInstallment(id, idx) {
+  const rec = records.find(r => r.id === id);
+  if (!rec) return;
+  if (!Array.isArray(rec.pagadas)) rec.pagadas = Array(12).fill(false);
+  if (!Array.isArray(rec.fechasPago)) rec.fechasPago = Array(12).fill('');
+  const nextPaid = !rec.pagadas[idx];
+  rec.pagadas[idx] = nextPaid;
+  if (nextPaid && !rec.fechasPago[idx]) {
+    rec.fechasPago[idx] = getRefDateStr();
+  } else if (!nextPaid) {
+    rec.fechasPago[idx] = '';
+  }
+  persistRecords();
+  renderAll();
+  showToast(`Cuota C-${idx + 1} ${nextPaid ? 'marcada como pagada' : 'marcada como pendiente'} (${rec.cliente})`);
+}
+
+function advanceOneInstallment(id) {
+  const rec = records.find(r => r.id === id);
+  if (!rec) return;
+  const maxC = Math.min(12, Math.max(1, Number(rec.cuotas) || 1));
+  if (!Array.isArray(rec.pagadas)) rec.pagadas = Array(12).fill(false);
+  if (!Array.isArray(rec.fechasPago)) rec.fechasPago = Array(12).fill('');
+  const nextIdx = rec.pagadas.findIndex((v, i) => i < maxC && !v);
+  if (nextIdx === -1) {
+    showToast(`${rec.cliente} ya tiene todas sus cuotas pagadas.`);
+    return;
+  }
+  rec.pagadas[nextIdx] = true;
+  if (!rec.fechasPago[nextIdx]) rec.fechasPago[nextIdx] = getRefDateStr();
+
+  const d = parseLocalDate(rec.proxCobro);
+  if (d) {
+    d.setMonth(d.getMonth() + 1);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    rec.proxCobro = `${y}-${m}-${day}`;
+  }
+  persistRecords();
+  renderAll();
+  showToast(`Cuota C-${nextIdx + 1} cobrada a ${rec.cliente}`);
+}
+
+function renderFichaTab(precomputedGroups) {
+  const refDateObj = parseLocalDate(getRefDateStr()) || new Date();
+  const allGroups = precomputedGroups || buildClientGroups(records.map(rec => ({ rec, m: computeMetrics(rec, refDateObj) })));
+
+  if (!allGroups.length) {
+    document.getElementById('ficha-client-list').innerHTML = '';
+    document.getElementById('ficha-detail-panel').innerHTML = '<div style="color:var(--text-muted);padding:24px;text-align:center;">No hay clientes cargados.</div>';
+    return;
+  }
+
+  if (!selectedClientKey || !allGroups.some(g => g.key === selectedClientKey)) {
+    selectedClientKey = allGroups[0].key;
+  }
+
+  const q = (document.getElementById('ficha-search')?.value || '').trim().toLowerCase();
+  const visibleGroups = q ? allGroups.filter(g => g.cliente.toLowerCase().includes(q) || (g.telefono || '').toLowerCase().includes(q)) : allGroups;
+
+  document.getElementById('ficha-client-list').innerHTML = visibleGroups.map(g => {
+    const activeCls = g.key === selectedClientKey ? 'client-item-btn active' : 'client-item-btn';
+    return `
+      <button type="button" class="${activeCls}" onclick="selectedClientKey='${esc(g.key)}';renderFichaTab();">
+        <div>
+          <div class="client-item-name">${esc(g.cliente)}</div>
+          <div class="client-item-meta">${g.ops} ${g.ops === 1 ? 'operación' : 'operaciones'} · Saldo: ${fmtMoney(g.saldo)}</div>
+        </div>
+        <div style="text-align:right;">
+          ${g.mora > 0 ? `<span class="pill pill-bad">${fmtMoney(g.mora)}</span>` : (g.saldo <= 0.01 ? '<span class="pill pill-info">OK</span>' : '<span class="pill pill-ok">AL DÍA</span>')}
+        </div>
+      </button>
+    `;
+  }).join('') || '<div style="color:var(--text-muted);font-size:0.82rem;padding:8px;">Sin coincidencias.</div>';
+
+  const current = allGroups.find(g => g.key === selectedClientKey) || visibleGroups[0] || allGroups[0];
+  current.nextDates.sort();
+
+  let stBadge = '<span class="pill pill-ok">AL DÍA</span>';
+  if (current.saldo <= 0.01) stBadge = '<span class="pill pill-info">SALDADO</span>';
+  else if (current.hasNoPaga) stBadge = '<span class="pill pill-bad">NO PAGA</span>';
+  else if (current.maxLate > 0) stBadge = `<span class="pill pill-warn">ATRASO ${current.maxLate}d</span>`;
+
+  const totalConMora = current.saldo + current.mora;
+  const defaultMsg = buildDefaultWaMessage(current);
+
+  const opsHtml = current.items.map(({ rec, m }, idx) => {
+    const fechas = Array.isArray(rec.fechasPago) ? rec.fechasPago : Array(12).fill('');
+    const cuotaCards = [];
+    const paidHistoryRows = [];
+
+    for (let i = 0; i < m.totalCuotas; i++) {
+      const paid = Boolean(rec.pagadas && rec.pagadas[i]);
+      const fStr = fechas[i] || '';
+      cuotaCards.push(`
+        <button type="button" class="c-box ${paid ? 'paid' : ''}" style="width:auto;padding:0 9px;height:28px;" onclick="toggleInstallment(${rec.id}, ${i})" title="Cambiar estado de C-${i+1}">
+          C-${i+1} ${paid ? '✓' : '·'} ${fmtMoney(m.valorCuota)}
+        </button>
+      `);
+      if (paid) {
+        paidHistoryRows.push(`
+          <tr>
+            <td><strong>C-${i + 1}</strong></td>
+            <td class="num">${fmtMoney(m.valorCuota)}</td>
+            <td>
+              <input type="date" value="${esc(fStr)}" onchange="updatePaymentDate(${rec.id}, ${i}, this.value)" style="padding:3px 6px;font-size:0.76rem;">
+            </td>
+          </tr>
+        `);
+      }
+    }
+
+    let opBadge = '<span class="pill pill-ok">AL DÍA</span>';
+    if (m.statusKey === 'SALDADA') opBadge = '<span class="pill pill-info">SALDADA</span>';
+    else if (m.statusKey === 'NO_PAGA') opBadge = '<span class="pill pill-bad">NO PAGA</span>';
+    else if (m.statusKey === 'VENCIDA') opBadge = `<span class="pill pill-warn">ATRASO ${m.rawDaysLate}d</span>`;
+
+    return `
+      <div class="op-card">
+        <div class="op-card-head">
+          <div>
+            <strong>Operación #${idx + 1}: ${esc(rec.producto)} ${rec.modelo ? '· ' + esc(rec.modelo) : ''}</strong>
+            <div style="font-size:0.76rem;color:var(--text-muted);">
+              Rubro: ${esc(rec.categoria)} · Vendedor: ${esc(rec.vendedor || '-')} · Proveedor: ${esc(rec.proveedor || '-')} · Venta: ${esc(rec.fechaVenta || '-')} · Rango: ${esc(rec.rangoPago || '-')}
+            </div>
+          </div>
+          <div class="controls-bar no-print">
+            ${opBadge}
+            <button class="btn-sm btn-success" onclick="advanceOneInstallment(${rec.id})">+1 Pago</button>
+            <button class="btn-sm" onclick="openEditModal(${rec.id})">✎ Editar</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:10px;">
+          <div class="kpi-card" style="padding:10px 12px;">
+            <div class="kpi-label">Precio Final</div>
+            <div class="kpi-value" style="font-size:1.05rem;">${fmtMoney(m.precioFinal)}</div>
+            <div class="kpi-sub">${rec.descuento > 0 ? 'Desc.: ' + fmtMoney(rec.descuento) : 'Sin descuento'}</div>
+          </div>
+          <div class="kpi-card" style="padding:10px 12px;">
+            <div class="kpi-label">Plan de Cuotas</div>
+            <div class="kpi-value" style="font-size:1.05rem;">${m.paidCount} / ${m.totalCuotas}</div>
+            <div class="kpi-sub">Cuota: ${fmtMoney(m.valorCuota)}</div>
+          </div>
+          <div class="kpi-card" style="padding:10px 12px;">
+            <div class="kpi-label">Saldo Restante</div>
+            <div class="kpi-value" style="font-size:1.05rem;color:var(--warning);">${fmtMoney(m.saldoRestante)}</div>
+            <div class="kpi-sub">Próx. cobro: ${esc(rec.proxCobro || '-')}</div>
+          </div>
+          <div class="kpi-card" style="padding:10px 12px;">
+            <div class="kpi-label">Mora Operación</div>
+            <div class="kpi-value" style="font-size:1.05rem;color:${m.mora > 0 ? 'var(--danger)' : 'var(--text-muted)'};">${fmtMoney(m.mora)}</div>
+            <div class="kpi-sub">${m.rawDaysLate > 0 ? m.rawDaysLate + ' días vencidos' : 'Sin atraso'}</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;margin-bottom:6px;">CUOTAS (clic para marcar/desmarcar pago):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${cuotaCards.join('')}</div>
+
+        <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;margin-bottom:6px;">HISTORIAL DE CUOTAS PAGADAS Y FECHA DE PAGO:</div>
+        ${paidHistoryRows.length ? `
+          <div class="table-wrap" style="max-width:440px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cuota</th>
+                  <th class="num">Importe</th>
+                  <th>Fecha de Pago</th>
+                </tr>
+              </thead>
+              <tbody>${paidHistoryRows.join('')}</tbody>
+            </table>
+          </div>
+        ` : `<div style="font-size:0.78rem;color:var(--text-muted);">Sin cuotas pagadas registradas en esta operación.</div>`}
+
+        ${rec.obs ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--warning);">Observación: ${esc(rec.obs)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('ficha-detail-panel').innerHTML = `
+    <div class="panel-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="panel-title" style="font-size:1.2rem;">${esc(current.cliente)}</span>
+          ${stBadge}
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">
+          ${current.ops} ${current.ops === 1 ? 'operación registrada' : 'operaciones registradas'} · Próximo vencimiento: <strong>${current.nextDates[0] || '-'}</strong>
+        </div>
+      </div>
+      <div class="controls-bar no-print">
+        <button class="btn-sm btn-primary" onclick="openNewModalForClient('${esc(current.cliente)}')">+ Agregar compra a este cliente</button>
+        <button class="btn-sm" onclick="copyClientSummaryText('${esc(current.key)}')">📋 Copiar resumen</button>
+      </div>
+    </div>
+
+    <div class="wa-box no-print">
+      <div class="wa-grid">
+        <div class="form-field">
+          <label>Teléfono / WhatsApp del cliente</label>
+          <input type="text" id="ficha-phone-input" value="${esc(current.telefono || '')}" placeholder="Ej. 1155667788" onchange="saveClientPhone('${esc(current.key)}', this.value)">
+          <div class="controls-bar" style="margin-top:6px;">
+            <button type="button" class="btn-sm btn-success" onclick="openWhatsAppForClient('${esc(current.key)}')">💬 Abrir WhatsApp</button>
+            <button type="button" class="btn-sm" onclick="copyWaMessageText()">Copiar mensaje</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Mensaje de recordatorio de cobro</label>
+          <textarea id="ficha-wa-msg" rows="3" style="width:100%;resize:vertical;">${esc(defaultMsg)}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Comprado</div>
+        <div class="kpi-value">${fmtMoney(current.comprado)}</div>
+        <div class="kpi-sub">${current.ops} ${current.ops === 1 ? 'ítem' : 'ítems'}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pagado</div>
+        <div class="kpi-value" style="color:var(--success);">${fmtMoney(current.pagado)}</div>
+        <div class="kpi-sub">${current.comprado > 0 ? ((current.pagado / current.comprado) * 100).toFixed(1) : '0.0'}% abonado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Pendiente</div>
+        <div class="kpi-value" style="color:var(--warning);">${fmtMoney(current.saldo)}</div>
+        <div class="kpi-sub">Sin mora</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Deuda Total + Mora</div>
+        <div class="kpi-value" style="color:${current.mora > 0 ? 'var(--danger)' : 'var(--text)'};">${fmtMoney(totalConMora)}</div>
+        <div class="kpi-sub">Mora: ${fmtMoney(current.mora)}</div>
+      </div>
+    </div>
+
+    ${opsHtml}
+  `;
+}
+
+function copyWaMessageText() {
+  const txt = document.getElementById('ficha-wa-msg')?.value || '';
+  if (!txt) return;
+  navigator.clipboard?.writeText(txt).then(() => {
+    showToast('Mensaje de WhatsApp copiado');
+  }).catch(() => {
+    showToast('No se pudo copiar el mensaje');
+  });
+}
+
+function openWhatsAppForClient(clientKey) {
+  const phoneRaw = document.getElementById('ficha-phone-input')?.value || getClientPhone(clientKey);
+  saveClientPhone(clientKey, phoneRaw);
+  const digits = normalizeWaPhone(phoneRaw);
+  const msg = encodeURIComponent(document.getElementById('ficha-wa-msg')?.value || '');
+  if (!digits) {
+    showToast('Ingresá un teléfono / WhatsApp primero');
+    return;
+  }
+  const url = `https://wa.me/${digits}${msg ? `?text=${msg}` : ''}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function syncPhoneFromClientName() {
+  const nameKey = (document.getElementById('rec-cliente').value || '').trim().toUpperCase();
+  const phoneEl = document.getElementById('rec-telefono');
+  if (nameKey && !phoneEl.value && contacts[nameKey]) {
+    phoneEl.value = contacts[nameKey];
+  }
+}
+
+function openNewModalForClient(clientName) {
+  openNewModal();
+  document.getElementById('rec-cliente').value = clientName;
+  syncPhoneFromClientName();
+}
+
+function copyClientSummaryText(clientKey) {
+  const refDateObj = parseLocalDate(getRefDateStr()) || new Date();
+  const groups = buildClientGroups(records.map(rec => ({ rec, m: computeMetrics(rec, refDateObj) })));
+  const g = groups.find(x => x.key === clientKey);
+  if (!g) return;
+  const lines = [
+    `Cliente: ${g.cliente}`,
+    `Teléfono/WA: ${g.telefono || '-'}`,
+    `Operaciones: ${g.ops}`,
+    `Total Comprado: ${fmtMoney(g.comprado)}`,
+    `Total Pagado: ${fmtMoney(g.pagado)}`,
+    `Saldo Pendiente: ${fmtMoney(g.saldo)}`,
+    `Mora: ${fmtMoney(g.mora)}`,
+    `Total a regularizar (Saldo + Mora): ${fmtMoney(g.saldo + g.mora)}`
+  ];
+  g.items.forEach(({ rec, m }, idx) => {
+    lines.push(`- Op #${idx + 1}: ${rec.producto} ${rec.modelo || ''} | Cuotas: ${m.paidCount}/${m.totalCuotas} (${fmtMoney(m.valorCuota)} c/u) | Saldo: ${fmtMoney(m.saldoRestante)} | Próx. cobro: ${rec.proxCobro || '-'}`);
+  });
+  navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+    showToast(`Resumen de ${g.cliente} copiado`);
+  }).catch(() => {
+    showToast('No se pudo copiar al portapapeles');
+  });
+}
+
+function renderClientSummary(rows) {
+  document.getElementById('clients-tbody').innerHTML = rows.map(g => {
+    g.nextDates.sort();
+    let st = '<span class="pill pill-ok">AL DÍA</span>';
+    if (g.saldo <= 0.01) st = '<span class="pill pill-info">SALDADO</span>';
+    else if (g.hasNoPaga) st = '<span class="pill pill-bad">NO PAGA</span>';
+    else if (g.maxLate > 0) st = `<span class="pill pill-warn">ATRASO ${g.maxLate}d</span>`;
+
+    return `
+      <tr>
+        <td><a href="javascript:void(0)" onclick="openClientFicha('${esc(g.key)}')" style="color:var(--accent);font-weight:700;text-decoration:none;">${esc(g.cliente)}</a></td>
+        <td>${esc(g.telefono || '-')}</td>
+        <td class="num">${g.ops}</td>
+        <td class="num">${fmtMoney(g.comprado)}</td>
+        <td class="num" style="color:var(--success);">${fmtMoney(g.pagado)}</td>
+        <td class="num" style="font-weight:700;">${fmtMoney(g.saldo)}</td>
+        <td class="num" style="color:${g.mora > 0 ? 'var(--danger)' : 'var(--text-muted)'};">${fmtMoney(g.mora)}</td>
+        <td>${st}</td>
+        <td>${g.nextDates[0] || '-'}</td>
+        <td class="no-print"><button class="btn-sm" onclick="openClientFicha('${esc(g.key)}')">Ver ficha</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderAnalytics(enriched) {
+  const aggBy = (field) => {
+    const map = new Map();
+    for (const { rec, m } of enriched) {
+      const k = (rec[field] || 'SIN ASIGNAR').trim() || 'SIN ASIGNAR';
+      if (!map.has(k)) map.set(k, { name: k, ops: 0, vendido: 0, cobrado: 0, saldo: 0, mora: 0 });
+      const row = map.get(k);
+      row.ops += 1;
+      row.vendido += m.precioFinal;
+      row.cobrado += m.montoPagado;
+      row.saldo += m.saldoRestante;
+      row.mora += m.mora;
+    }
+    return [...map.values()].sort((a, b) => b.vendido - a.vendido);
+  };
+
+  const sellers = aggBy('vendedor');
+  document.getElementById('seller-tbody').innerHTML = sellers.map(r => `
+    <tr>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td class="num">${r.ops}</td>
+      <td class="num">${fmtMoney(r.vendido)}</td>
+      <td class="num" style="color:var(--success);">${fmtMoney(r.cobrado)}</td>
+      <td class="num" style="font-weight:700;">${fmtMoney(r.saldo)}</td>
+    </tr>
+  `).join('');
+
+  const providers = aggBy('proveedor');
+  document.getElementById('provider-tbody').innerHTML = providers.map(r => `
+    <tr>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td class="num">${r.ops}</td>
+      <td class="num">${fmtMoney(r.vendido)}</td>
+      <td class="num" style="color:var(--success);">${fmtMoney(r.cobrado)}</td>
+      <td class="num" style="font-weight:700;">${fmtMoney(r.saldo)}</td>
+    </tr>
+  `).join('');
+
+  const categories = aggBy('categoria');
+  document.getElementById('category-tbody').innerHTML = categories.map(r => `
+    <tr>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td class="num">${r.ops}</td>
+      <td class="num">${fmtMoney(r.vendido)}</td>
+      <td class="num" style="color:var(--success);">${fmtMoney(r.cobrado)}</td>
+      <td class="num" style="font-weight:700;">${fmtMoney(r.saldo)}</td>
+      <td class="num" style="color:${r.mora > 0 ? 'var(--danger)' : 'var(--text-muted)'};">${fmtMoney(r.mora)}</td>
+    </tr>
+  `).join('');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  ['dashboard', 'ficha', 'clients', 'analytics', 'settings'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+  });
+  if (tabName === 'ficha') renderFichaTab();
+}
+
+function openNewModal() {
+  document.getElementById('modal-title').textContent = 'Nueva Venta / Plan de Cuotas';
+  document.getElementById('rec-id').value = '';
+  document.getElementById('record-form').reset();
+  document.getElementById('rec-cuotas').value = '6';
+  document.getElementById('rec-descuento').value = '0';
+  document.getElementById('rec-fecha-venta').value = getRefDateStr();
+  previewModalCuota();
+  document.getElementById('record-modal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const rec = records.find(r => r.id === id);
+  if (!rec) return;
+  const cKey = (rec.cliente || '').trim().toUpperCase();
+  document.getElementById('modal-title').textContent = `Editar Registro · ${rec.cliente}`;
+  document.getElementById('rec-id').value = rec.id;
+  document.getElementById('rec-cliente').value = rec.cliente || '';
+  document.getElementById('rec-telefono').value = getClientPhone(cKey, rec);
+  document.getElementById('rec-categoria').value = rec.categoria || '';
+  document.getElementById('rec-producto').value = rec.producto || '';
+  document.getElementById('rec-modelo').value = rec.modelo || '';
+  document.getElementById('rec-precio').value = rec.precio || 0;
+  document.getElementById('rec-descuento').value = rec.descuento || 0;
+  document.getElementById('rec-cuotas').value = rec.cuotas || 1;
+  document.getElementById('rec-vendedor').value = rec.vendedor || '';
+  document.getElementById('rec-proveedor').value = rec.proveedor || '';
+  document.getElementById('rec-fecha-venta').value = rec.fechaVenta || '';
+  document.getElementById('rec-rango-pago').value = rec.rangoPago || '';
+  document.getElementById('rec-prox-cobro').value = rec.proxCobro || '';
+  document.getElementById('rec-no-paga').value = rec.noPaga || '';
+  document.getElementById('rec-obs').value = rec.obs || '';
+  previewModalCuota();
+  document.getElementById('record-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('record-modal').classList.remove('open');
+}
+
+function previewModalCuota() {
+  const p = Number(document.getElementById('rec-precio').value) || 0;
+  const d = Number(document.getElementById('rec-descuento').value) || 0;
+  const c = Math.min(12, Math.max(1, Number(document.getElementById('rec-cuotas').value) || 1));
+  const final = Math.max(0, p - d);
+  document.getElementById('rec-val-cuota-preview').value = fmtMoney(final / c);
+}
+
+function saveRecord(e) {
+  e.preventDefault();
+  const idVal = document.getElementById('rec-id').value;
+  const clienteNorm = document.getElementById('rec-cliente').value.trim().toUpperCase();
+  const telefonoVal = document.getElementById('rec-telefono').value.trim();
+
+  if (clienteNorm && telefonoVal) {
+    contacts[clienteNorm] = telefonoVal;
+    persistContacts();
+  }
+
+  const payload = {
+    cliente: clienteNorm,
+    telefono: telefonoVal || getClientPhone(clienteNorm),
+    categoria: document.getElementById('rec-categoria').value.trim().toUpperCase(),
+    producto: document.getElementById('rec-producto').value.trim().toUpperCase(),
+    modelo: document.getElementById('rec-modelo').value.trim().toUpperCase(),
+    precio: Number(document.getElementById('rec-precio').value) || 0,
+    descuento: Number(document.getElementById('rec-descuento').value) || 0,
+    cuotas: Math.min(12, Math.max(1, Number(document.getElementById('rec-cuotas').value) || 1)),
+    vendedor: document.getElementById('rec-vendedor').value.trim().toUpperCase(),
+    proveedor: document.getElementById('rec-proveedor').value.trim().toUpperCase(),
+    fechaVenta: document.getElementById('rec-fecha-venta').value,
+    rangoPago: document.getElementById('rec-rango-pago').value.trim().toUpperCase(),
+    proxCobro: document.getElementById('rec-prox-cobro').value,
+    noPaga: document.getElementById('rec-no-paga').value,
+    obs: document.getElementById('rec-obs').value.trim()
+  };
+
+  if (idVal) {
+    const idx = records.findIndex(r => r.id === Number(idVal));
+    if (idx !== -1) {
+      records[idx] = { ...records[idx], ...payload };
+      showToast('Registro actualizado');
+    }
+  } else {
+    const nextId = records.reduce((m, r) => Math.max(m, r.id || 0), 0) + 1;
+    records.push({
+      id: nextId,
+      ...payload,
+      pagadas: Array(12).fill(false),
+      fechasPago: Array(12).fill('')
+    });
+    selectedClientKey = payload.cliente;
+    showToast('Nueva venta agregada');
+  }
+
+  persistRecords();
+  closeModal();
+  renderAll();
+}
+
+function deleteRecord(id) {
+  const rec = records.find(r => r.id === id);
+  if (!rec) return;
+  if (!confirm(`¿Eliminar el registro de ${rec.cliente} (${rec.producto})?`)) return;
+  records = records.filter(r => r.id !== id);
+  persistRecords();
+  renderAll();
+  showToast('Registro eliminado');
+}
+
+function resetToExcelSeed() {
+  if (!confirm('¿Restaurar los 12 registros cargados de controlde pago de clientes.xlsx?')) return;
+  records = JSON.parse(JSON.stringify(SEED_RECORDS));
+  persistRecords();
+  renderAll();
+  showToast('Datos restaurados desde la planilla Excel');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), config, contacts, records }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fsl_cobranzas_cuotas_respaldo.json';
+  a.click();
+  showToast('Respaldo JSON exportado');
+}
+
+function importJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data.records)) {
+        records = data.records;
+        if (data.contacts && typeof data.contacts === 'object') {
+          contacts = data.contacts;
+          persistContacts();
+        }
+        persistRecords();
+        renderAll();
+        showToast('JSON importado correctamente');
+      } else if (Array.isArray(data)) {
+        records = data;
+        persistRecords();
+        renderAll();
+        showToast('JSON importado correctamente');
+      } else {
+        showToast('Formato JSON no reconocido');
+      }
+    } catch (err) {
+      showToast('Error al leer JSON');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+function exportCSV() {
+  const refDateObj = parseLocalDate(getRefDateStr()) || new Date();
+  const headers = ['ITEM','CLIENTE','TELEFONO_WA','CATEGORIA','PRODUCTO','MODELO','VENDEDOR','PROVEEDOR','PRECIO_FINAL','CUOTAS','VALOR_CUOTA','CUOTAS_PAGADAS','CUOTAS_RESTANTES','SALDO_PENDIENTE','PROX_COBRO','MORA','ESTADO','OBSERVACIONES'];
+  const lines = [headers.join(';')];
+  records.forEach((rec, i) => {
+    const m = computeMetrics(rec, refDateObj);
+    const cKey = (rec.cliente || '').trim().toUpperCase();
+    const row = [
+      i + 1,
+      rec.cliente,
+      getClientPhone(cKey, rec),
+      rec.categoria,
+      rec.producto,
+      rec.modelo,
+      rec.vendedor,
+      rec.proveedor,
+      m.precioFinal.toFixed(2),
+      m.totalCuotas,
+      m.valorCuota.toFixed(2),
+      m.paidCount,
+      m.restanCount,
+      m.saldoRestante.toFixed(2),
+      rec.proxCobro || '',
+      m.mora.toFixed(2),
+      rec.noPaga || m.statusKey,
+      (rec.obs || '').replace(/;/g, ',')
+    ];
+    lines.push(row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'control_pagos_clientes_fsl.csv';
+  a.click();
+  showToast('CSV exportado');
+}
+
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  box.textContent = msg;
+  box.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
+}
+
+// Init
+document.documentElement.setAttribute('data-theme', config.theme || 'slate');
+document.getElementById('sel-theme').value = config.theme || 'slate';
+document.getElementById('sel-lang').value = config.lang || 'es';
+document.getElementById('cfg-mora-rate').value = config.moraRate;
+document.getElementById('cfg-grace-days').value = config.graceDays;
+document.getElementById('cfg-currency').value = config.currency;
+document.getElementById('sel-lang').addEventListener('change', saveConfig);
+document.getElementById('sel-theme').addEventListener('change', saveConfig);
+
+setTodayRef();
+applyI18N();
+renderAll();
+</script>
+</body>
+</html>
